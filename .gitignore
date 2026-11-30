@@ -29,6 +29,9 @@ htmlcov/
 .ruff_cache/
 .tox/
 coverage.xml
+data/generated/
+de04-audit-bundle.txt
+de04-final-audit-bundle.txt
 
 # IDE and editor files
 .vscode/
@@ -40,3 +43,5 @@ coverage.xml
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+dbt/atmosync/.user.yml

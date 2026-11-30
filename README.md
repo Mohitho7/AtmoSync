@@ -1,151 +1,283 @@
-﻿# AtmoSync
+﻿# AtmoSync - Micro-Climate Arbitrage Analytics
 
-## Project overview
+## 1. Project Overview
 
-AtmoSync aims to turn container sensor readings and shipment context into
-timely, actionable insight for agricultural logistics. By bringing
-environmental, shipment, market, and route information together, it is
-designed to help operators recognize potential spoilage risks and make more
-informed shipment decisions.
+AtmoSync is an agricultural shipment monitoring and analytics project. It combines simulated IoT sensor readings with shipment, environmental, market, and route context to help identify potential spoilage risks and support better-informed logistics decisions.
 
-The project is designed around simulated IoT data and a planned streaming,
-warehouse, transformation, and visualization stack. Technology names in this
-README describe the intended architecture; they do not imply that external
-services or integrations are currently operational.
+The project includes two major workstreams:
 
-## Problem statement
+- **Data Engineering:** Sensor simulation, event validation, Kafka processing, Snowflake ingestion, dbt transformations, and SQL analytics.
+- **Data Analytics:** Data cleaning, exploratory data analysis, Pandas and NumPy analytics, spoilage-risk and market-opportunity reports, and Power BI visualization.
 
-Temperature, humidity, and vibration conditions can change while agricultural
-commodities are in transit. Without timely, connected shipment and market
-information, operators may have limited visibility into potential quality
-risks or the options available to respond.
+Analytics and predictions are decision-support outputs. They are not proof of physically confirmed spoilage or a substitute for food-safety requirements.
 
-AtmoSync aims to organize these signals and related data into an analytics
-workflow that can support earlier risk awareness and better-informed
-operational decisions. Predictions and analytics are intended as decision
-support, not proof of physically confirmed spoilage or a substitute for
-applicable food-safety requirements.
+## 2. Problem Statement
 
-## What AtmoSync aims to do
+Temperature, humidity, and vibration conditions can change while agricultural commodities are in transit. Without connected shipment and environmental information, operators may have limited visibility into potential quality risks and possible responses.
+
+AtmoSync aims to organize these signals into a workflow that supports environmental monitoring, risk awareness, and shipment analysis.
+
+## 3. Project Objectives
 
 - Simulate environmental readings from agricultural shipping containers.
-- Collect readings with shipment, container, commodity, timestamp, and location
-  context.
-- Stream sensor events for downstream processing.
-- Store and transform shipment data for analysis.
-- Surface potential environmental and spoilage risks with clear uncertainty.
-- Compare eligible shipment options using market, route, spoilage, and cost
-  information when those data sources are available.
-- Present analytical results through dashboards for operational monitoring.
+- Validate sensor events and their data contracts.
+- Process sensor events through a Kafka-based pipeline.
+- Store and transform sensor data for analytical use.
+- Identify potential environmental and shipment risks.
+- Calculate sample spoilage-risk and market-opportunity metrics.
+- Present analytical outputs through a Power BI dashboard.
+- Document the limitations of synthetic data and current integrations.
 
-These are intended project capabilities. The system does not claim that a
-scientifically validated spoilage model, live market feed, route optimizer, or
-food-safety decision engine is provided.
+## 4. Architecture and Data Flow
 
-## How it works
+### Data Engineering workflow
 
-The following diagram shows the intended high-level data flow. It is an
-architecture direction, not a claim that the listed integrations are deployed.
+Python IoT Simulator
+-> Event validation
+-> Apache Kafka
+-> Independent consumers
+-> Snowflake raw sensor events
+-> dbt staging and analytics models
+-> SQL analytics and risk marts
 
-<img width="1142" height="1376" alt="mermaid-diagram" src="https://github.com/user-attachments/assets/0ca8fc55-5598-42b1-8729-d269638cfaee" />
+### Data Analytics workflow
 
-In the intended workflow, Python produces structured sensor events. Kafka is
-the planned event-streaming layer; Snowflake is the planned analytical
-warehouse; dbt and SQL are intended to transform and analyze the data; and
-Superset is the planned visualization layer. Market and route information
-would be additional inputs when suitable sources and integrations are
-available.
+Sample JSON data
+-> Python
+-> Pandas and NumPy
+-> Data cleaning and EDA
+-> Spoilage-risk and market-opportunity calculations
+-> CSV reports
+-> Power BI dashboard
 
-## Core data signals
+**Integration note:** These workflows are implemented as separate project workstreams. The available evidence does not establish a fully automated end-to-end connection from the Kafka/Snowflake pipeline into the Pandas analytics outputs and Power BI reports.
 
-AtmoSync is designed to work with:
+## 5. Technology Stack
 
-| Signal | Description |
+| Technology | Project use |
 |---|---|
-| Temperature | Container temperature readings in degrees Celsius. |
-| Humidity | Relative humidity readings as a percentage. |
-| Vibration | Container acceleration readings in g (standard acceleration due to gravity). |
-| Container ID | Identifies the monitored shipping container. |
-| Shipment ID | Connects readings and analysis to a shipment. |
-| Commodity | Identifies the agricultural product being transported. |
-| Timestamp | Records when a sensor event or analytical result applies. |
-| Location | Latitude and longitude associated with the shipment or reading. |
-| Market and route context | Potential offer, destination, travel, and cost information for future comparison workflows. |
+| Python | Sensor simulation, processing, validation, and analytics |
+| Pandas | Data cleaning, transformation, and EDA |
+| NumPy | Numerical calculations and validation |
+| Apache Kafka | Sensor event streaming |
+| Snowflake | Analytical data warehouse |
+| dbt Core | Data transformation and modelling |
+| SQL | Analytical queries and risk models |
+| Power BI | Six-page analytics dashboard |
+| Docker Compose | Local Kafka infrastructure |
+| Git and GitHub | Version control and collaboration |
 
-## Technology stack
+Apache Superset is a possible future visualization option; it is not claimed as a completed dashboard implementation.
 
-| Technology | Intended role |
+## 6. Team Contributions
+
+### Prem - Data Analytics and Visualization
+
+- Pandas and NumPy analytics pipeline.
+- Exploratory Data Analysis.
+- Data cleaning and validation.
+- Spoilage-risk report generation.
+- Market-opportunity and arbitrage calculations.
+- CSV analytics outputs.
+- Six-page Power BI dashboard.
+- Analytics and dashboard documentation.
+
+### Mohit - Data Engineering
+
+- Python environment and data contracts.
+- IoT sensor simulator.
+- Kafka infrastructure and producer integration.
+- Event validation and deduplication.
+- Retry handling and Dead Letter Queue processing.
+- Independent downstream consumers.
+- Snowflake ingestion and integration.
+- dbt staging and analytics models.
+- SQL analytics and risk marts.
+- Data Engineering tests and documentation.
+
+## 7. Power BI Dashboard
+
+The project includes a Power BI report with six pages:
+
+1. Executive Overview
+2. Container Monitoring
+3. Environmental Analysis
+4. Spoilage Risk Analysis
+5. Market Comparison
+6. Arbitrage Opportunities
+
+The report file is maintained under `reports/AtmoSync_Dashboard_Final.pbix`, with dashboard screenshots and supporting documentation in the reports directory.
+
+Dashboard values must be interpreted in the context of the supplied sample data. A small synthetic dataset cannot establish reliable trends, market-wide comparisons, or model performance.
+
+## 8. Development Progress
+
+| Workstream | Implementation status |
 |---|---|
-| Python | Sensor simulation, event handling, and validation. |
-| Apache Kafka | Real-time event streaming. |
-| Snowflake | Cloud data warehouse. |
-| dbt Core | Data transformation and modelling. |
-| SQL | Analytical calculations and queries. |
-| Apache Superset | Dashboarding and visualization. |
-| Git and GitHub | Source control and collaboration. |
+| Python environment and project setup | Implemented |
+| Data contracts and validation | Implemented |
+| IoT sensor simulator | Implemented |
+| Kafka infrastructure | Implemented; runtime evidence documented |
+| Kafka producer and event processing | Implemented; tests documented |
+| Retry and Dead Letter Queue | Implemented; validation evidence documented |
+| Independent consumer groups | Implemented; validation evidence documented |
+| Snowflake foundation and ingestion | Implemented; connection evidence documented |
+| dbt staging and analytics models | Implemented; build evidence documented |
+| SQL analytics and risk marts | Implemented; limitations documented |
+| Pandas and NumPy analytics | Implemented |
+| CSV report generation | Implemented |
+| Six-page Power BI dashboard | Created |
+| Automated connection between both workstreams | Further integration and verification required |
+| Superset dashboards | Future work |
+| Production certification | Not completed |
 
-## Getting started
+See the `docs/` directory for detailed Data Engineering implementation and audit reports.
+
+## 9. Data and Analytical Limitations
+
+- The supplied analytics examples are synthetic.
+- The generated analytics CSV reports contain one sample row each.
+- Sample calculations demonstrate the implemented logic, not live market performance.
+- The sample prediction is not evidence of a scientifically validated machine-learning model.
+- Market offers and route information are not established as live external feeds.
+- Small local Kafka performance measurements are not production-scale benchmarks.
+- A single-broker Kafka setup does not establish high availability.
+- Production security, durable consumer side effects, and broader failure testing require further work.
+- Power BI trends and statistical conclusions must not be inferred from one-row datasets.
+
+## 10. Getting Started
 
 ### Prerequisites
 
 - Git
-- Python 3.11 (recommended)
-- A terminal: PowerShell or Command Prompt on Windows, Terminal on macOS/Linux
-
-VS Code is an optional editor. Kafka, Snowflake, dbt, and Superset are not
-required to create the local Python environment described below.
+- Python 3.11 recommended
+- PowerShell, Command Prompt, or a Unix-like terminal
+- Docker Desktop for local Kafka infrastructure, when running the Data Engineering services
 
 ### Clone the repository
 
-```shell
+```powershell
 git clone https://github.com/Mohitho7/AtmoSync.git
 cd AtmoSync
 ```
 
-### Create and activate a virtual environment
+### Create a virtual environment
 
-#### Windows - PowerShell
+Windows PowerShell:
 
 ```powershell
 py -3.11 -m venv .venv
 .venv\Scripts\Activate.ps1
 ```
 
-If PowerShell blocks activation, allow scripts for the current process only,
-then activate the environment:
+If PowerShell blocks activation:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 .venv\Scripts\Activate.ps1
 ```
 
-#### Windows - Command Prompt
-
-```bat
-py -3.11 -m venv .venv
-.venv\Scripts\activate.bat
-```
-
-#### macOS and Linux
+macOS/Linux:
 
 ```shell
 python3.11 -m venv .venv
 source .venv/bin/activate
 ```
 
-### Install Python dependencies
-
-With the virtual environment activated, upgrade pip and install the
-dependencies declared by the project:
+### Install base dependencies
 
 ```shell
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-The current requirements file does not install Kafka, Snowflake, dbt, or
-Superset packages; those are not needed for this local setup.
+### Install optional development and Data Engineering dependencies
 
-## Repository
+If the corresponding optional groups are configured in `pyproject.toml`:
 
-[AtmoSync repository](https://github.com/Mohitho7/AtmoSync)
+```shell
+python -m pip install -e ".[dev,snowflake,dbt]"
+```
+
+External services such as Kafka and Snowflake require their own configuration and credentials. Do not commit secrets or real credentials to the repository.
+
+Refer to `.env.example` and the relevant documentation before configuring external services.
+
+## 11. Testing and Validation
+
+Run the available Python tests using the test framework configured for the project.
+
+If pytest is installed:
+
+```shell
+python -m pytest -v
+```
+
+For unittest-compatible tests:
+
+```shell
+python -m unittest discover -s tests -v
+```
+
+Additional validation may include:
+
+```shell
+python -m compileall -q src tests
+python -m pip check
+git diff --check
+```
+
+Kafka, Docker, Snowflake, and dbt integration tests require their respective services and configuration. A test must only be reported as passed when it has actually been executed successfully.
+
+Historical test counts in older reports may refer to different code revisions. Refer to the latest validation report for the exact environment, commands, and results.
+
+## 12. Important Documentation
+
+Relevant documentation is maintained in `docs/` and `reports/`.
+
+### Data Engineering documentation
+
+- `docs/de-03-sensor-simulator.md`
+- `docs/de-04-kafka-infrastructure.md`
+- `docs/de-04-reliability-investigation.md`
+- `docs/de-04b-kafka-producer.md`
+- `docs/de-04c-transactional-validation-deduplication.md`
+- `docs/de-04d-retry-and-dlq.md`
+- `docs/de-04e-independent-consumers.md`
+- `docs/de-04f-testing-and-performance.md`
+- `docs/de-04g-final-audit.md`
+- `docs/de-05-snowflake-foundation.md`
+- `docs/de-05-day-2-kafka-snowflake-ingestion.md`
+- `docs/de-05-day-3-dbt-snowflake.md`
+- `docs/de-05-day-4-sql-analytics-risk-models.md`
+
+### Analytics and Power BI documentation
+
+See the `reports/` directory for:
+
+- Analytics validation and data audit.
+- Dashboard specification and DAX measures.
+- Processed sensor data.
+- Spoilage-risk report.
+- Market-opportunity report.
+- Dashboard screenshots.
+- Project completion and submission notes.
+
+## 13. Future Improvements
+
+- Connect the Data Engineering outputs to the Pandas analytics workflow through a documented and tested data contract.
+- Automate analytics report generation from validated pipeline outputs.
+- Expand testing with larger and more representative datasets.
+- Improve Kafka fault tolerance and production security.
+- Add durable consumer-side effects and operational monitoring.
+- Validate risk models using suitable real-world labelled data.
+- Integrate reliable market and route data sources.
+- Consider Superset or additional dashboard deployment options.
+
+## 14. Repository
+
+GitHub: https://github.com/Mohitho7/AtmoSync
+
+---
+
+AtmoSync is an academic project combining Data Engineering, Data Analytics, and business-oriented visualization. Implementation status and limitations should always be interpreted using the corresponding code, tests, and documentation evidence.
