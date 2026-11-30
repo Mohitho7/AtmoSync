@@ -1,0 +1,2 @@
+event_id,timestamp,shipment_id,container_id,commodity,temperature_c,humidity_pct,vibration_g,latitude,longitude
+ba30c6a9-5377-4e8d-a06b-092e91915a90,2026-11-10 06:00:00+00:00,SHIP-2026-0042,CONT-8042,mango,12.4,86.5,0.08,19.076,72.8777

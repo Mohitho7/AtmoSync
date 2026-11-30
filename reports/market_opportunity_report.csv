@@ -1,0 +1,2 @@
+shipment_id,market_name,commodity,quoted_price,currency,saleable_percentage,gross_expected_revenue,transport_cost,expected_net_revenue,predicted_spoilage_pct,maximum_allowed_spoilage_pct,reroute_eligible,recommendation_action,calculation_matches,data_source
+SHIP-2026-0042,Example Regional Market A,mango,10000.0,USD,96.8,9680.0,120.0,9560.0,3.2,5.0,True,REROUTE,True,synthetic_example_not_live_market_data

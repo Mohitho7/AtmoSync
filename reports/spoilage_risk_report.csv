@@ -1,0 +1,2 @@
+shipment_id,container_id,commodity,estimated_hours_to_spoilage,predicted_spoilage_pct,risk_stage,confidence_score,model_version
+SHIP-2026-0042,CONT-8042,mango,8,3.2,EARLY_WARNING,0.64,example-model-0
