@@ -38,8 +38,8 @@ shipment_container_metrics as (
         count_if(risk_classification = 'MEDIUM') as medium_risk_events,
         count_if(risk_classification = 'LOW') as low_risk_events,
         count_if(data_quality_status <> 'COMPLETE') as data_quality_issue_events,
-        count_if(commodity_price_matched) as commodity_price_matched_events,
-        count_if(not commodity_price_matched) as commodity_price_unmatched_events
+        coalesce(count_if(commodity_price_matched), 0) as commodity_price_matched_events,
+        coalesce(count_if(not commodity_price_matched), 0) as commodity_price_unmatched_events
     from event_details
     group by shipment_id, container_id
 )
