@@ -79,6 +79,10 @@ My responsibility is to build the data ingestion pipeline, beginning with simula
 - DE-05 Day 3 dbt staging and Snowflake integration are implemented.
 - DE-05 Day 4 SQL analytics and rule-based monitoring marts are implemented;
   see [Day 4 analytics and risk models](docs/de-05-day-4-sql-analytics-risk-models.md).
+- DE-05 Day 5 provides deterministic batch processing over A1-validated dbt
+  rows; its market/arbitrage reports remain unavailable until required business
+  inputs and verified calculations exist. See
+  [Day 5 batch analytics](docs/de-05-day-5-batch-analytics.md).
 
 ### Phase 4 — Dashboard and Operational Insights
 
@@ -160,6 +164,7 @@ Week 4 and final-project acceptance criteria remain incomplete.
 | DE-04G architecture and verification documentation | Complete documentation set present; limitations and evidence recorded |
 | DE-05 Day 3 dbt and Snowflake staging | Implemented and live dbt-validated |
 | DE-05 Day 4 SQL analytics and risk marts | Implemented; live validation and data-volume limitations documented |
+| DE-05 Day 5 batch analytics | Implemented as an offline, deterministic processor over A1 adapter rows; no fabricated market/arbitrage outputs |
 | DE-06 Week 4 Superset/alerting | Partial: stack config and risk alerts implemented; live deployment, Snowflake access, dashboards, and arbitrage alerts unverified |
 | Project structure | Created |
 | Git initialization | Completed |
@@ -238,5 +243,6 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 - [DE-05 — Snowflake foundation](docs/de-05-snowflake-foundation.md)
 - [DE-05 — dbt staging and Snowflake](docs/de-05-day-3-dbt-snowflake.md)
 - [DE-05 — SQL analytics and risk models](docs/de-05-day-4-sql-analytics-risk-models.md)
+- [DE-05 — Batch analytics processing](docs/de-05-day-5-batch-analytics.md)
 - [DE-06 — Week 4 Superset and alerting](docs/de-06-week-4-superset-alerting.md)
 - [Full project requirements checklist and test status](docs/project-status-checklist.md)
