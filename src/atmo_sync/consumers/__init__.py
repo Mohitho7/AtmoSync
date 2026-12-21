@@ -3,6 +3,7 @@
 __all__ = [
     "AnalyticsAggregationConsumer",
     "OperationalMetricsConsumer",
+    "RiskAlertConsumer",
     "ValidatedSensorConsumer",
 ]
 
@@ -16,6 +17,10 @@ def __getattr__(name):
         from .monitoring import OperationalMetricsConsumer
 
         return OperationalMetricsConsumer
+    if name == "RiskAlertConsumer":
+        from .alerting import RiskAlertConsumer
+
+        return RiskAlertConsumer
     if name == "ValidatedSensorConsumer":
         from .validated import ValidatedSensorConsumer
 

@@ -20,6 +20,7 @@ DEFAULT_VALIDATED_TOPIC = "sensor-events-validated"
 DEFAULT_VALIDATED_GROUP_ID = "atmosync-validated-consumer"
 DEFAULT_ANALYTICS_GROUP_ID = "atmosync-analytics-consumer"
 DEFAULT_MONITORING_GROUP_ID = "atmosync-monitoring-consumer"
+DEFAULT_ALERT_GROUP_ID = "atmosync-alert-consumer"
 MAX_RECENT_EVENT_IDS = 10_000
 MAX_VALIDATED_KAFKA_RECORD_BYTES = 2 * 1024 * 1024
 

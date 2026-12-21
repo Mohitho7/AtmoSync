@@ -28,6 +28,7 @@ atmosync-validated-consumer = "atmo_sync.consumers.validated:main"
 atmosync-analytics-consumer = "atmo_sync.consumers.analytics:main"
 atmosync-monitoring-consumer = "atmo_sync.consumers.monitoring:main"
 atmosync-snowflake-consumer = "atmo_sync.consumers.snowflake:main"
+atmosync-alert-consumer = "atmo_sync.consumers.alerting:main"
 
 [tool.setuptools]
 package-dir = {"" = "src"}

@@ -16,9 +16,10 @@ flowchart LR
     V --> C3[Monitoring group]
 ```
 
-All event readings produced by the simulator are synthetic. The current
-repository has no physical IoT ingestion, Snowflake warehouse, dbt models,
-or dashboard implementation.
+All event readings produced by the simulator are synthetic. The repository
+contains local Kafka ingestion, Snowflake/dbt integrations, and a local
+Superset stack; it does not contain physical IoT ingestion or production
+certified deployment.
 
 ## Topics
 

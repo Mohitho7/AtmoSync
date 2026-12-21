@@ -82,13 +82,16 @@ My responsibility is to build the data ingestion pipeline, beginning with simula
 
 ### Phase 4 — Dashboard and Operational Insights
 
-- Connect analytical datasets to Apache Superset.
-- Develop shipment monitoring dashboards.
-- Visualize temperature, humidity, and vibration trends.
-- Present potential spoilage risks and actionable insights.
-- Support shipment rerouting analysis.
+- Apache Superset/PostgreSQL/Redis Docker stack implemented.
+- Snowflake database connection and recommended dataset/chart mapping documented.
+- Slack and SMTP alert delivery implemented through an independent Kafka consumer.
+- Temperature, humidity, vibration, route-readiness, quality, and risk marts
+  are available for dashboard development.
 
-*Superset dashboards and production certification remain future work.*
+*Week 4 is partial: the stack has not been started in the current environment,
+Snowflake access/roles and saved dashboards are not configured, and the alerts
+are threshold-risk alerts rather than arbitrage alerts. See the [complete
+requirements checklist](docs/project-status-checklist.md).*
 
 ## 6. DE-01 — Python Environment Setup
 
@@ -140,8 +143,8 @@ The virtual environment is excluded from version control.
 ## 7. Current Development Status
 
 **Latest completed implementation milestone:** DE-05 Day 4 SQL analytics and
-risk models, built on DE-05 Day 3 dbt/Snowflake transformations. Live-data
-volume and scoring limitations are documented.
+risk models. DE-06 Superset/alerting components are partially implemented;
+Week 4 and final-project acceptance criteria remain incomplete.
 
 | Area | Current status |
 |---|---|
@@ -157,6 +160,7 @@ volume and scoring limitations are documented.
 | DE-04G architecture and verification documentation | Complete documentation set present; limitations and evidence recorded |
 | DE-05 Day 3 dbt and Snowflake staging | Implemented and live dbt-validated |
 | DE-05 Day 4 SQL analytics and risk marts | Implemented; live validation and data-volume limitations documented |
+| DE-06 Week 4 Superset/alerting | Partial: stack config and risk alerts implemented; live deployment, Snowflake access, dashboards, and arbitrage alerts unverified |
 | Project structure | Created |
 | Git initialization | Completed |
 | GitHub branch synchronization | MOHITH branch synchronized through the active working tree |
@@ -170,13 +174,17 @@ documentation index](#de-04-documentation).
 
 ## 8. Upcoming Priorities
 
-**Next priorities:** Expand multi-broker fault testing and sustained
-benchmark methodology before making stronger reliability or
-production-readiness claims.
+**Next priorities:** Complete Superset deployment, Snowflake connection and
+roles, and saved dashboards; provide route-distance and spoilage-prediction
+inputs before implementing arbitrage/rerouting; add dbt scheduling and measure
+Snowflake query performance before tuning; then run sustained live Kafka and
+warehouse tests. The full checklist is in
+[project-status-checklist.md](docs/project-status-checklist.md).
 
 Bounded retry handling and DLQ routing are implemented and tested. A
 dedicated DLQ consumer, remediation, or replay application is not implemented.
-Superset dashboards remain outside the scope of the current implementation.
+Superset is implemented as a local Docker stack and still requires a real
+Snowflake connection plus saved datasets/dashboard charts.
 
 ## 9. Local Development Setup
 
@@ -211,7 +219,7 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 - **Repository:** [AtmoSync](https://github.com/Mohitho7/AtmoSync)
 - **Development branch:** `MOHITH`
 - **Workstream:** Data Engineering
-- **Latest implemented milestone:** DE-04E — downstream consumer groups
+- **Latest implemented milestone:** DE-05 Day 4; DE-06 Week 4 is partial
 
 ---
 
@@ -227,3 +235,8 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 - [DE-04F — Testing and performance](docs/de-04f-testing-and-performance.md)
 - [DE-04G — Final architecture and audit](docs/de-04g-final-audit.md)
 - [DE-04 reliability investigation](docs/de-04-reliability-investigation.md)
+- [DE-05 — Snowflake foundation](docs/de-05-snowflake-foundation.md)
+- [DE-05 — dbt staging and Snowflake](docs/de-05-day-3-dbt-snowflake.md)
+- [DE-05 — SQL analytics and risk models](docs/de-05-day-4-sql-analytics-risk-models.md)
+- [DE-06 — Week 4 Superset and alerting](docs/de-06-week-4-superset-alerting.md)
+- [Full project requirements checklist and test status](docs/project-status-checklist.md)

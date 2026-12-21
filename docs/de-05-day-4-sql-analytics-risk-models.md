@@ -8,7 +8,7 @@ ATMOSYNC.RAW.SENSOR_EVENTS
     -> event-grain health, temperature, condition-risk, location,
        and commodity-pricing marts
     -> ATMOSYNC.ANALYTICS.MART_SHIPMENT_RISK_SUMMARY
-    -> Apache Superset (future Day 5 integration)
+    -> Apache Superset (local stack configured; live connection/dashboard pending)
 ```
 
 The dbt project is `dbt/atmosync`. Analytics models are tables to provide
@@ -212,6 +212,8 @@ Missing/invalid payload behavior is covered by SQL invariants but not
 production RAW fixture rows; do not insert fabricated production events to
 exercise those cases.
 
-Superset integration is deferred to Day 5. It should connect to the
-`ATMOSYNC.ANALYTICS` schema and use the shipment/container summary or detailed
-marts with their documented grains and limitations.
+The local Superset stack and Snowflake connection instructions are documented
+in [DE-06 Week 4](de-06-week-4-superset-alerting.md). A live Superset
+connection, access-role setup, and saved dashboard have not been verified.
+Connect to the `ATMOSYNC.ANALYTICS` schema and use the shipment/container
+summary or detailed marts with their documented grains and limitations.

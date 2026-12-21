@@ -38,5 +38,113 @@ services:
       retries: 12
       start_period: 30s
 
+  superset-db:
+    image: postgres:16-alpine
+    container_name: atmosync-superset-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${SUPERSET_DB_NAME:?Set SUPERSET_DB_NAME in .env}
+      POSTGRES_USER: ${SUPERSET_DB_USER:?Set SUPERSET_DB_USER in .env}
+      POSTGRES_PASSWORD: ${SUPERSET_DB_PASSWORD:?Set SUPERSET_DB_PASSWORD in .env}
+    volumes:
+      - superset-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  superset-redis:
+    image: redis:7-alpine
+    container_name: atmosync-superset-redis
+    restart: unless-stopped
+    volumes:
+      - superset-redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  superset-init:
+    image: atmosync-superset:4.1.2
+    build:
+      context: ./docker/superset
+      dockerfile: Dockerfile
+    container_name: atmosync-superset-init
+    depends_on:
+      superset-db:
+        condition: service_healthy
+      superset-redis:
+        condition: service_healthy
+    environment:
+      SUPERSET_SECRET_KEY: ${SUPERSET_SECRET_KEY:?Set SUPERSET_SECRET_KEY in .env}
+      SUPERSET_CONFIG_PATH: /app/docker/pythonpath_dev/superset_config.py
+      SUPERSET_LOAD_EXAMPLES: "no"
+      SUPERSET_DB_HOST: superset-db
+      SUPERSET_DB_PORT: "5432"
+      SUPERSET_DB_NAME: ${SUPERSET_DB_NAME:?Set SUPERSET_DB_NAME in .env}
+      SUPERSET_DB_USER: ${SUPERSET_DB_USER:?Set SUPERSET_DB_USER in .env}
+      SUPERSET_DB_PASSWORD: ${SUPERSET_DB_PASSWORD:?Set SUPERSET_DB_PASSWORD in .env}
+      REDIS_HOST: superset-redis
+      REDIS_PORT: 6379
+      REDIS_DB: 0
+      SUPERSET_ADMIN_USERNAME: ${SUPERSET_ADMIN_USERNAME:?Set SUPERSET_ADMIN_USERNAME in .env}
+      SUPERSET_ADMIN_PASSWORD: ${SUPERSET_ADMIN_PASSWORD:?Set SUPERSET_ADMIN_PASSWORD in .env}
+      SUPERSET_ADMIN_FIRST_NAME: ${SUPERSET_ADMIN_FIRST_NAME:-AtmoSync}
+      SUPERSET_ADMIN_LAST_NAME: ${SUPERSET_ADMIN_LAST_NAME:-Admin}
+      SUPERSET_ADMIN_EMAIL: ${SUPERSET_ADMIN_EMAIL:-admin@atmosync.local}
+    volumes:
+      - ./docker/superset/superset_config.py:/app/docker/pythonpath_dev/superset_config.py:ro
+      - ./docker/superset/bootstrap.sh:/app/bootstrap.sh:ro
+    command: ["/bin/bash", "/app/bootstrap.sh"]
+    restart: "no"
+
+  superset:
+    image: atmosync-superset:4.1.2
+    container_name: atmosync-superset
+    restart: unless-stopped
+    depends_on:
+      superset-init:
+        condition: service_completed_successfully
+      superset-redis:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8088:8088"
+    environment:
+      SUPERSET_SECRET_KEY: ${SUPERSET_SECRET_KEY:?Set SUPERSET_SECRET_KEY in .env}
+      SUPERSET_CONFIG_PATH: /app/docker/pythonpath_dev/superset_config.py
+      SUPERSET_DB_HOST: superset-db
+      SUPERSET_DB_PORT: "5432"
+      SUPERSET_DB_NAME: ${SUPERSET_DB_NAME:?Set SUPERSET_DB_NAME in .env}
+      SUPERSET_DB_USER: ${SUPERSET_DB_USER:?Set SUPERSET_DB_USER in .env}
+      SUPERSET_DB_PASSWORD: ${SUPERSET_DB_PASSWORD:?Set SUPERSET_DB_PASSWORD in .env}
+      REDIS_HOST: superset-redis
+      REDIS_PORT: 6379
+      REDIS_DB: 0
+    volumes:
+      - ./docker/superset/superset_config.py:/app/docker/pythonpath_dev/superset_config.py:ro
+    command:
+      - gunicorn
+      - --bind
+      - 0.0.0.0:8088
+      - --workers
+      - "2"
+      - --timeout
+      - "120"
+      - --worker-class
+      - gthread
+      - --threads
+      - "20"
+      - "superset.app:create_app()"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8088/health || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 12
+      start_period: 60s
+
 volumes:
   kafka-data:
+  superset-db-data:
+  superset-redis-data:
